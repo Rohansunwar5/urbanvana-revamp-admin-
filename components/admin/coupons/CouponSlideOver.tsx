@@ -77,8 +77,8 @@ export default function CouponSlideOver({ open, coupon, submitting, onClose, onS
       maxDiscountAmount: Number(values.maxDiscountAmount),
       usageLimit: Number(values.usageLimit),
       perUserLimit: Number(values.perUserLimit),
-      startsAt: values.startsAt,
-      ...(values.expiresAt ? { expiresAt: values.expiresAt } : {}),
+      startsAt: new Date(values.startsAt).toISOString(),
+      ...(values.expiresAt ? { expiresAt: new Date(values.expiresAt).toISOString() } : {}),
       ...(values.description ? { description: values.description } : {}),
     }
     onSubmit(payload, isEdit)
