@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { Category, ProductDetail } from '@/services/admin-catalog.api'
 import ImageUploader from '@/components/admin/ImageUploader'
+import VideoUploader from '@/components/admin/VideoUploader'
 
 export interface ProductFormValues {
   name: string
@@ -45,6 +46,8 @@ interface Props {
   submitting: boolean
   images: string[]
   onImagesChange: (imgs: string[]) => void
+  videos: string[]
+  onVideosChange: (vids: string[]) => void
   onSubmit: (values: ProductFormValues) => void
   submitLabel?: string
   defaultValues?: Partial<ProductFormValues>
@@ -56,6 +59,8 @@ export default function ProductForm({
   submitting,
   images,
   onImagesChange,
+  videos,
+  onVideosChange,
   onSubmit,
   submitLabel = 'Save',
   defaultValues,
@@ -104,6 +109,15 @@ export default function ProductForm({
         folder="products"
         maxImages={8}
         label="Product Images"
+      />
+
+      {/* Videos */}
+      <VideoUploader
+        videos={videos}
+        onChange={onVideosChange}
+        folder="products-videos"
+        maxVideos={2}
+        label="Product Videos"
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

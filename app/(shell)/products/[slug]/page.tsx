@@ -23,6 +23,7 @@ export default function ProductDetailPage() {
   const [variants, setVariants] = useState<ProductVariant[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [images, setImages] = useState<string[]>([])
+  const [videos, setVideos] = useState<string[]>([])
   const [tab, setTab] = useState<Tab>('info')
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
@@ -38,6 +39,7 @@ export default function ProductDetailPage() {
         const p = productRes.data.data.product
         setProduct(p)
         setImages((p.images ?? []).filter(Boolean))
+        setVideos((p.videos ?? []).filter(Boolean))
         setVariants(productRes.data.data.variants)
         setCategories(catRes.data.data)
       })
@@ -60,6 +62,7 @@ export default function ProductDetailPage() {
         isFeatured: values.isFeatured,
         isActive: values.isActive,
         images,
+        videos,
         badge: productFormToBadge(values),
         rating: values.rating,
         totalReviews: values.totalReviews,
@@ -177,6 +180,8 @@ export default function ProductDetailPage() {
             submitting={submitting}
             images={images}
             onImagesChange={setImages}
+            videos={videos}
+            onVideosChange={setVideos}
             onSubmit={handleSave}
             submitLabel="Save Changes"
           />

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import {
   Plus, Pencil, Trash2, Zap, X, ChevronDown, ChevronUp,
@@ -14,6 +14,7 @@ import {
   ProductVariant,
 } from '@/services/admin-catalog.api'
 import ImageUploader from '@/components/admin/ImageUploader'
+import VideoUploader from '@/components/admin/VideoUploader'
 
 // ── shared styles ─────────────────────────────────────────────────────────────
 const field = 'w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-[#3b5844] focus:ring-2 focus:ring-[#3b5844]/15'
@@ -324,10 +325,14 @@ function VariantRow({
   variant,
   onUpdate,
   onDelete,
+  variantVideos,
+  setVariantVideos,
 }: {
   variant: ProductVariant
   onUpdate: (v: ProductVariant) => void
   onDelete: (id: string) => void
+  variantVideos: Record<string, string[]>
+  setVariantVideos: React.Dispatch<React.SetStateAction<Record<string, string[]>>>
 }) {
   const [expanded, setExpanded] = useState(false)
   const [editingPrice, setEditingPrice] = useState(false)
@@ -610,6 +615,20 @@ function VariantRow({
               maxImages={4}
               label=""
             />
+            <VideoUploader
+              videos={variantVideos[variant._id] ?? []}
+              onChange={async (vids) => {
+                setVariantVideos((prev) => ({ ...prev, [variant._id]: vids }))
+                try {
+                  await adminVariantsApi.update(variant._id, { videos: vids })
+                } catch {
+                  setVariantVideos((prev) => ({ ...prev, [variant._id]: variant.videos ?? [] }))
+                }
+              }}
+              folder="variants-videos"
+              maxVideos={1}
+              label="Variant Video"
+            />
             {imageError && <p className="text-xs text-red-500">{imageError}</p>}
             <button
               type="button"
@@ -734,6 +753,13 @@ export default function VariantsPanel({ productId, variants, onChange }: Props) 
   const [loadingAttrs, setLoadingAttrs] = useState(true)
   const [mode, setMode] = useState<CreationMode>('none')
   const [bulkMessage, setBulkMessage] = useState<string | null>(null)
+  const [variantVideos, setVariantVideos] = useState<Record<string, string[]>>(
+    () => Object.fromEntries(variants.map((v) => [v._id, v.videos ?? []]))
+  )
+
+  useEffect(() => {
+    setVariantVideos(Object.fromEntries(variants.map((v) => [v._id, v.videos ?? []])))
+  }, [variants])
 
   useEffect(() => {
     adminAttributesApi.list()
@@ -834,6 +860,8 @@ export default function VariantsPanel({ productId, variants, onChange }: Props) 
               variant={v}
               onUpdate={handleUpdate}
               onDelete={handleDelete}
+              variantVideos={variantVideos}
+              setVariantVideos={setVariantVideos}
             />
           ))}
         </div>

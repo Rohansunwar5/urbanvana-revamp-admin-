@@ -63,6 +63,7 @@ export interface ProductDetail {
   materials?: string
   shipping?: string
   images: string[]
+  videos?: string[]
   badge?: ProductBadge | null
   isFeatured: boolean
   isActive: boolean
@@ -79,6 +80,7 @@ export interface ProductVariant {
   stock: number
   isActive: boolean
   images: string[]
+  videos?: string[]
   attributes: { attributeId: string; valueId: string; attributeName: string; valueLabel: string }[]
   flashSalePrice: number | null
   flashSaleEndsAt: string | null
@@ -142,12 +144,13 @@ export const adminProductsApi = {
   create: (payload: {
     name: string; slug?: string; categoryId: string; description: string
     details?: string; materials?: string; shipping?: string
-    isFeatured?: boolean; images?: string[]; badge?: ProductBadge | null
+    isFeatured?: boolean; images?: string[]; videos?: string[]; badge?: ProductBadge | null
     rating?: number; totalReviews?: number; totalPurchases?: number
   }) => adminApi.post<{ data: ProductDetail }>('/api/admin/products', payload),
   update: (id: string, payload: Partial<{
     name: string; description: string; details: string; materials: string
     shipping: string; isFeatured: boolean; isActive: boolean; images: string[]
+    videos: string[]
     badge: ProductBadge | null
     rating: number; totalReviews: number; totalPurchases: number
   }>) => adminApi.patch<{ data: ProductDetail }>(`/api/admin/products/${id}`, payload),
@@ -167,7 +170,7 @@ export const adminVariantsApi = {
     payload,
   ),
   update: (id: string, payload: Partial<{
-    sku: string; price: number; originalPrice: number; stock: number; isActive: boolean; images: string[]
+    sku: string; price: number; originalPrice: number; stock: number; isActive: boolean; images: string[]; videos: string[]
   }>) => adminApi.patch<{ data: ProductVariant }>(`/api/admin/variants/${id}`, payload),
   delete: (id: string) => adminApi.delete(`/api/admin/variants/${id}`),
   adjustStock: (id: string, delta: number) =>

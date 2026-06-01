@@ -11,6 +11,7 @@ export default function NewProductPage() {
   const router = useRouter()
   const [categories, setCategories] = useState<Category[]>([])
   const [images, setImages] = useState<string[]>([])
+  const [videos, setVideos] = useState<string[]>([])
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -32,6 +33,7 @@ export default function NewProductPage() {
         shipping: values.shipping,
         isFeatured: values.isFeatured,
         images,
+        videos,
         badge: productFormToBadge(values) ?? undefined,
         rating: values.rating || undefined,
         totalReviews: values.totalReviews || undefined,
@@ -74,6 +76,8 @@ export default function NewProductPage() {
           submitting={submitting}
           images={images}
           onImagesChange={setImages}
+          videos={videos}
+          onVideosChange={setVideos}
           onSubmit={handleSubmit}
           submitLabel="Create Product"
         />
