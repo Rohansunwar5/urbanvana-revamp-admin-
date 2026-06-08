@@ -30,10 +30,10 @@ function couponStatus(c: Coupon): 'active' | 'expired' | 'upcoming' | 'inactive'
 }
 
 const STATUS_UI = {
-  active:   { label: 'Active',    cls: 'bg-[#f0f5f1] text-[#3b5844]',  Icon: CheckCircle2 },
-  expired:  { label: 'Expired',   cls: 'bg-gray-100 text-gray-400',     Icon: XCircle },
-  upcoming: { label: 'Upcoming',  cls: 'bg-amber-50 text-amber-700',    Icon: Clock },
-  inactive: { label: 'Inactive',  cls: 'bg-red-50 text-red-500',        Icon: XCircle },
+  active: { label: 'Active', cls: 'bg-[#f0f5f1] text-[#3b5844]', Icon: CheckCircle2 },
+  expired: { label: 'Expired', cls: 'bg-gray-100 text-gray-400', Icon: XCircle },
+  upcoming: { label: 'Upcoming', cls: 'bg-amber-50 text-amber-700', Icon: Clock },
+  inactive: { label: 'Inactive', cls: 'bg-red-50 text-red-500', Icon: XCircle },
 }
 
 export default function CouponsPage() {
@@ -306,7 +306,7 @@ export default function CouponsPage() {
             <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
               <div>
                 <h2 className="font-outfit text-lg font-semibold text-[#1b3829]">
-                  Usage — <span className="font-mono">{usageCoupon.code}</span>
+                  Usage - <span className="font-mono">{usageCoupon.code}</span>
                 </h2>
                 <p className="mt-0.5 text-sm text-gray-400">
                   {usageCoupon.usedCount} redemption{usageCoupon.usedCount !== 1 ? 's' : ''}

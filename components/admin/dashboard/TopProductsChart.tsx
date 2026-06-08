@@ -14,7 +14,7 @@ export default function TopProductsChart({ data }: Props) {
 
   return (
     <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-      <h3 className="font-outfit text-sm font-semibold text-gray-700 mb-4">Top Products — Revenue</h3>
+      <h3 className="font-outfit text-sm font-semibold text-gray-700 mb-4">Top Products - Revenue</h3>
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={formatted} layout="vertical" margin={{ left: 8, right: 16 }}>
           <XAxis

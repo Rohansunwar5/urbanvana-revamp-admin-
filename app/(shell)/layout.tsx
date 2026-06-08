@@ -4,7 +4,7 @@ import Topbar from '@/components/admin/Topbar'
 import AdminGuard from '@/components/admin/AdminGuard'
 
 export const metadata: Metadata = {
-  title: 'Admin — Urbanvana',
+  title: 'Admin -Urbanvana',
 }
 
 export default function AdminShellLayout({ children }: { children: React.ReactNode }) {

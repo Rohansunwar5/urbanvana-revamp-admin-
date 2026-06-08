@@ -50,7 +50,7 @@ function AttributeSlideOver({
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-1 flex-col overflow-hidden">
           <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
             <p className="text-xs text-gray-400">
-              An attribute groups related options — e.g. <strong>Size</strong>, <strong>Thickness</strong>.
+              An attribute groups related options e.g. <strong>Size</strong>, <strong>Thickness</strong>.
               Add individual values after creating it.
             </p>
             <div>
@@ -279,11 +279,10 @@ function AttributeRow({
                   .map((v) => (
                     <span
                       key={v._id}
-                      className={`inline-flex items-center gap-1.5 rounded-full border pl-3 pr-1.5 py-1 text-xs font-medium ${
-                        v.isActive
-                          ? 'border-[#3b5844]/20 bg-[#f0f5f1] text-[#3b5844]'
-                          : 'border-gray-200 bg-gray-100 text-gray-400'
-                      }`}
+                      className={`inline-flex items-center gap-1.5 rounded-full border pl-3 pr-1.5 py-1 text-xs font-medium ${v.isActive
+                        ? 'border-[#3b5844]/20 bg-[#f0f5f1] text-[#3b5844]'
+                        : 'border-gray-200 bg-gray-100 text-gray-400'
+                        }`}
                     >
                       {v.label}
                       <button
@@ -405,7 +404,7 @@ export default function AttributesPage() {
           <div>
             <h1 className="font-outfit text-2xl font-semibold text-[#1b3829]">Attributes</h1>
             <p className="mt-0.5 text-sm text-gray-400">
-              Define variant options like Size, Thickness, Color — then add values to each.
+              Define variant options like Size, Thickness, Color, then add values to each.
             </p>
           </div>
           <button

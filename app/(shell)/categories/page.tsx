@@ -41,7 +41,7 @@ function SlideOver({
   useEffect(() => {
     adminAttributesApi.list().then((res) => {
       setAllAttributes(res.data.data ?? [])
-    }).catch(() => {})
+    }).catch(() => { })
   }, [])
 
   useEffect(() => {
@@ -81,7 +81,7 @@ function SlideOver({
       <div className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
           <h2 className="font-outfit text-lg font-semibold text-[#1b3829]">
-            {isEdit ? `Edit — ${category!.name}` : 'New Category'}
+            {isEdit ? `Edit ${category!.name}` : 'New Category'}
           </h2>
           <button onClick={onClose} className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100">
             <X size={18} />
